@@ -114,11 +114,13 @@ struct PerformanceStats {
   }
 
   // ns -> us
-  uint64_t max_latency() const { return latencies.Max() / 1000; }
+  uint64_t max_latency() const { return static_cast<uint64_t>(latencies.Max() / 1000); }
 
-  uint64_t mean_latency() const { return latencies.Mean() / 1000; }
+  uint64_t mean_latency() const { return static_cast<uint64_t>(latencies.Mean() / 1000); }
 
-  uint64_t quantile_latency(double q) const { return latencies.Quantile(q) / 1000; }
+  uint64_t quantile_latency(double q) const {
+    return static_cast<uint64_t>(latencies.Quantile(q) / 1000);
+  }
 };
 
 Status WaitForReady(FlightClient* client, const FlightCallOptions& call_options) {
