@@ -148,6 +148,9 @@ if [ "${ARROW_USE_MESON:-OFF}" = "OFF" ] && \
       vcpkg_installed_dir="${VCPKG_ROOT}/installed"
     fi
     vcpkg_prefix="${vcpkg_installed_dir}/${VCPKG_DEFAULT_TRIPLET}"
+    # -AL- TODO remove/reword the comment convert to Windows path.. so Snappy from vcpkg can be found
+    # for the example program.
+    vcpkg_prefix="$(cygpath --mixed "${vcpkg_prefix}")"
     # Search vcpkg before <prefix>/lib/cmake.
     CMAKE_PREFIX_PATH="${vcpkg_prefix};${CMAKE_PREFIX_PATH}"
     # Shared libraries from vcpkg are needed to run the example on Windows.

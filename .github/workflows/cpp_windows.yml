@@ -53,6 +53,8 @@ jobs:
       ARROW_BUILD_STATIC: ON
       ARROW_BUILD_TESTS: ON
       ARROW_DATASET: ON
+      # -AL- todo see if need to convert back to "BUNDLED" 
+      # (i.e., remove `ARROW_DEPENDENCY_SOURCE: VCPKG`)
       ARROW_DEPENDENCY_SOURCE: VCPKG
       ARROW_FILESYSTEM: ON
       ARROW_FLIGHT: ON
